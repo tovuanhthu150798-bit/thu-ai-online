@@ -6,24 +6,24 @@
   "assets": {
     "directory": "./public",
     "binding": "ASSETS",
-    "not_found_handling": "single-page-application"
+    "not_found_handling": "single-page-application",
+    "run_worker_first": [
+      "/api/*"
+    ]
   },
   "d1_databases": [
     {
       "binding": "DB",
       "database_name": "thu-ai-db",
-      "database_id": "DAN_DATABASE_ID_VAO_DAY",
+      "database_id": "b08e9961-d35e-4d5a-b6c8-1aaf57c18055",
       "migrations_dir": "migrations"
     }
   ],
-  "r2_buckets": [
-    {
-      "binding": "FILES",
-      "bucket_name": "thu-ai-files"
-    }
-  ],
   "vars": {
-    "OPENAI_MODEL": "gpt-6-sol",
+    "AI_MODEL": "@cf/google/gemma-4-26b-a4b-it",
     "APP_NAME": "THƯ AI"
+  },
+  "ai": {
+    "binding": "AI"
   }
 }
