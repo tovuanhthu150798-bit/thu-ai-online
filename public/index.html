@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#1457d9">
+  <title>THƯ AI – Trợ lý chuyên môn giáo viên</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.9.0/mammoth.browser.min.js"></script>
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+  <script defer src="/app.js"></script>
+</head>
+<body>
+  <div id="toast" class="toast" role="status"></div>
+  <main id="authView" class="auth-wrap hidden">
+    <section class="auth-card">
+      <div class="brand-mark large">✦</div>
+      <p class="eyebrow">TRỢ LÝ CHUYÊN MÔN GIÁO VIÊN</p>
+      <h1>THƯ AI</h1>
+      <p class="muted center">Đồng hành cùng thầy cô trong hành trình đổi mới dạy học.</p>
+      <div class="auth-tabs">
+        <button class="tab active" data-auth-tab="login">Đăng nhập</button>
+        <button class="tab" data-auth-tab="register">Tham gia trường</button>
+      </div>
+      <form id="loginForm" class="form-stack">
+        <label>Email<input name="email" type="email" required autocomplete="username" placeholder="email@truong.edu.vn"></label>
+        <label>Mật khẩu<input name="password" type="password" required autocomplete="current-password" placeholder="Nhập mật khẩu"></label>
+        <button class="btn primary full" type="submit">Đăng nhập</button>
+      </form>
+      <form id="registerForm" class="form-stack hidden">
+        <label>Họ và tên<input name="name" required minlength="2" placeholder="Tên giáo viên"></label>
+        <label>Email<input name="email" type="email" required placeholder="email@truong.edu.vn"></label>
+        <label>Mật khẩu<input name="password" type="password" required minlength="10" placeholder="Ít nhất 10 ký tự"></label>
+        <label>Mã tham gia trường<input name="inviteCode" required placeholder="Nhận mã từ quản trị viên"></label>
+        <button class="btn primary full" type="submit">Tạo tài khoản</button>
+      </form>
+      <p class="tiny muted center">Tài khoản và dữ liệu được tách riêng theo từng giáo viên. Không chia sẻ mật khẩu, mã tham gia hoặc thông tin học sinh nhạy cảm.</p>
+    </section>
+  </main>
+
+  <div id="appView" class="app-shell hidden">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand"><div class="brand-mark">✦</div><div><strong>THƯ AI</strong><small>TRỢ LÝ GIÁO VIÊN</small></div></div>
+      <button class="btn primary new-chat" id="newChatBtn">＋ Cuộc trò chuyện mới</button>
+      <nav class="nav">
+        <button class="nav-item active" data-page="dashboard"><span>⌂</span> Tổng quan</button>
+        <button class="nav-item" data-page="chat"><span>◌</span> Chat với THƯ AI</button>
+        <button class="nav-item" data-page="lesson"><span>▤</span> Thiết kế giáo án</button>
+        <button class="nav-item" data-page="assessment"><span>✓</span> Kiểm tra – đánh giá</button>
+        <button class="nav-item" data-page="library"><span>▣</span> Kho học liệu</button>
+        <button class="nav-item" data-page="requests"><span>✉</span> Yêu cầu hỗ trợ</button>
+        <button class="nav-item" data-page="history"><span>◷</span> Lịch sử hội thoại</button>
+        <button class="nav-item" data-page="profile"><span>♙</span> Hồ sơ cá nhân</button>
+        <button class="nav-item admin-only hidden" data-page="admin"><span>⚙</span> Quản trị hệ thống</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="user-mini"><div class="avatar" id="userAvatar">T</div><div class="user-meta"><strong id="userNameSide">Giáo viên</strong><small id="userRoleSide">Giáo viên</small></div></div>
+        <button class="btn ghost full" id="logoutBtn">↪ Đăng xuất</button>
+      </div>
+    </aside>
+    <section class="main-area">
+      <header class="topbar">
+        <button class="icon-btn mobile-menu" id="menuBtn" aria-label="Mở menu">☰</button>
+        <div><span class="top-eyebrow">KHÔNG GIAN LÀM VIỆC</span><strong id="pageTitle">Tổng quan</strong></div>
+        <div class="top-actions"><span class="status-dot"></span><span class="tiny">Trợ lý trực tuyến</span><div class="avatar small" id="userAvatarTop">T</div></div>
+      </header>
+      <div id="pageContent" class="page-content"></div>
+    </section>
+  </div>
+</body>
+</html>
